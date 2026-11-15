@@ -14,26 +14,20 @@ export function Bookmarks() {
         });
 
     return (
-        <section>
-            <h2 id="bookmarks-heading">Bookmarks</h2>
+        <section className="flex flex-col gap-1">
+            <h2
+                id="bookmarks-heading"
+                className="text-[2rem] leading-[1em]"
+            >
+                Bookmarks
+            </h2>
             {bookmarks.isPending && <p>Loading bookmarks…</p>}
-            {bookmarks.isError && (
-                <div>
-                    <p>{bookmarks.error.message}</p>
-                    <button
-                        type="button"
-                        onClick={() => void bookmarks.refetch()}
-                    >
-                        Try again
-                    </button>
-                </div>
-            )}
+            {bookmarks.isError && <p>{bookmarks.error.message}</p>}
             {bookmarks.data?.length === 0 && <p>No bookmarks yet.</p>}
-            <ul>
+            <ul className="contents">
                 {bookmarks.data?.map(bookmark => (
-                    <li>
+                    <li key={bookmark.id}>
                         <BookmarkItem
-                            key={bookmark.id}
                             bookmark={bookmark}
                             refresh={refresh}
                         />
