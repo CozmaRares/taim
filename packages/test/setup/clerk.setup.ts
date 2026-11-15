@@ -1,6 +1,6 @@
 import { clerkSetup } from "@clerk/testing/playwright";
 import { test as setup } from "@playwright/test";
-import { env } from "@test/env";
+import { env } from "@/env";
 
 setup.describe.configure({ mode: "serial" });
 

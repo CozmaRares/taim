@@ -7,7 +7,7 @@ import {
     Outlet,
     useLocation,
 } from "@tanstack/react-router";
-import { testId } from "@web/testIds";
+import { testId } from "@/testIds";
 
 export const Route = createRootRoute({
     validateSearch: (

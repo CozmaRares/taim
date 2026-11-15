@@ -4,9 +4,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
     resolve: {
         alias: {
-            "@web": fileURLToPath(new URL("../web/src", import.meta.url)),
-            "@server": fileURLToPath(new URL("./src", import.meta.url)),
-            "@test": fileURLToPath(new URL("../test/src", import.meta.url)),
+            "@": fileURLToPath(new URL("./src", import.meta.url)),
         },
     },
     test: {

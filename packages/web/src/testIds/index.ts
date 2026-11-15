@@ -1,4 +1,4 @@
-import { env } from "@web/env";
+import { env } from "@/env";
 
 type TestIds = {
     home: typeof import("./home.json");

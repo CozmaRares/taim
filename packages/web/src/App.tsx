@@ -1,10 +1,10 @@
 import { Suspense, use } from "react";
-import { loadTestIds } from "@web/testIds";
+import { loadTestIds } from "@/testIds";
 import { ClerkProvider } from "@clerk/react";
-import { env } from "@web/env";
+import { env } from "@/env";
 import { RouterProvider } from "@tanstack/react-router";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { router, queryClient } from "@web/lib/globals";
+import { router, queryClient } from "@/lib/globals";
 
 export default function App() {
     return (

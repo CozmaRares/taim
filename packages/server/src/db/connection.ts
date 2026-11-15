@@ -11,8 +11,8 @@ import {
     type ResultAsync,
 } from "neverthrow";
 import * as schema from "./schema";
-import { env } from "@server/env";
-import { createLogger } from "@server/lib/logger";
+import { env } from "@/env";
+import { createLogger } from "@/lib/logger";
 import chalk from "chalk";
 
 const logger = createLogger("db");

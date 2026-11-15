@@ -13,7 +13,7 @@ export default [
                         {
                             group: ["@serenity-js/*"],
                             message:
-                                "Import from @test/serenity/<package> so shared test extensions apply.",
+                                "Import from @/serenity/<package> so shared test extensions apply.",
                         },
                     ],
                 },

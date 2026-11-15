@@ -1,12 +1,8 @@
-import { Ensure, equals, includes } from "@test/serenity/assertions";
-import {
-    describe,
-    it,
-    unauthenticatedIt,
-} from "@test/serenity/playwright-test";
-import { GetRequest, LastResponse, Send } from "@test/serenity/rest";
-import { By, PageElement, isVisible } from "@test/serenity/web";
-import homeTestIds from "@web/testIds/home.json" with { type: "json" };
+import { Ensure, equals, includes } from "@/serenity/assertions";
+import { describe, it, unauthenticatedIt } from "@/serenity/playwright-test";
+import { GetRequest, LastResponse, Send } from "@/serenity/rest";
+import { By, PageElement, isVisible } from "@/serenity/web";
+import homeTestIds from "@taim/web/test-ids/home" with { type: "json" };
 
 describe("Compiled application", () => {
     it("renders the signed-in Clerk user", ({ actor }) =>

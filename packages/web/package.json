@@ -18,7 +18,6 @@
         "@taim/server": "workspace:*",
         "@tanstack/react-query": "5.104.1",
         "@tanstack/react-router": "1.170.41",
-        "hono": "4.13.13",
         "react": "19.3.0",
         "react-dom": "19.3.0",
         "zod": "4.4.3"
@@ -36,5 +35,8 @@
         "typescript": "6.0.3",
         "vite": "8.3.3",
         "@taim/eslint": "workspace:*"
+    },
+    "exports": {
+        "./test-ids/*": "./src/testIds/*.json"
     }
 }

@@ -1,6 +1,6 @@
 import { clerk, setupClerkTestingToken } from "@clerk/testing/playwright";
 import { it as base } from "@serenity-js/playwright-test";
-import { env } from "@test/env";
+import { env } from "@/env";
 
 export * from "@serenity-js/playwright-test";
 export { it as unauthenticatedIt } from "@serenity-js/playwright-test";

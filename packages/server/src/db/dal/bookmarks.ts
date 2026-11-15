@@ -1,6 +1,6 @@
 import { desc, eq } from "drizzle-orm";
-import { dbQuery } from "@server/db/connection";
-import { bookmarks } from "@server/db/schema";
+import { dbQuery } from "@/db/connection";
+import { bookmarks } from "@/db/schema";
 
 export function getBookmarks() {
     return dbQuery("get bookmarks", db =>

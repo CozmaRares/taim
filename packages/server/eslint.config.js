@@ -25,13 +25,13 @@ export default [
                 {
                     paths: [
                         {
-                            name: "@server/db/connection",
+                            name: "@/db/connection",
                             importNames: ["dbQuery"],
                             message:
                                 "Database queries belong in the DAL. Import an operation from its DAL module.",
                         },
                         {
-                            name: "@server/db/schema",
+                            name: "@/db/schema",
                             allowTypeImports: true,
                             message:
                                 "Schema values belong in the database layer. Import an operation from its DAL module.",

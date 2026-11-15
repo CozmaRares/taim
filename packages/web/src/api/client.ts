@@ -1,8 +1,7 @@
 import { getToken } from "@clerk/react";
-import { hc } from "hono/client";
-import type { ApiType } from "@taim/server/rpc";
+import { createRpcClient } from "@taim/server/rpc";
 
-export const client = hc<ApiType>("/api", {
+export const client = createRpcClient("/api", {
     headers: async (): Promise<Record<string, string>> => {
         const token = await getToken();
 

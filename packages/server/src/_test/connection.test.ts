@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { databaseMocks } from "@server/_test/setup";
-import { withDatabaseConnection } from "@server/db/connection";
+import { databaseMocks } from "@/_test/setup";
+import { withDatabaseConnection } from "@/db/connection";
 
 describe("withDatabaseConnection", () => {
     it("returns the callback value and closes the connection", async () => {

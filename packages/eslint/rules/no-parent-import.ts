@@ -10,11 +10,11 @@ const noParentImport: TSESLint.RuleModule<"parentImport", []> = {
         schema: [],
         messages: {
             parentImport:
-                "Do not import from a parent directory. Use an @server/, @web/, or @test/ path for src modules.",
+                "Do not import from a parent directory. Use an @/ path for src modules.",
         },
     },
     create(context) {
-        const filename = context.filename ?? context.getFilename();
+        const filename = context.filename;
         if (/\.test\.[cm]?[jt]sx?$/.test(filename)) {
             return {};
         }

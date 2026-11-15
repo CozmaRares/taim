@@ -1,8 +1,8 @@
 import { Show, SignInButton } from "@clerk/react";
 import { createFileRoute } from "@tanstack/react-router";
-import { testId } from "@web/testIds";
-import { Bookmarks } from "@web/components/bookmarks/Bookmarks";
-import { Header } from "@web/components/Header";
+import { testId } from "@/testIds";
+import { Bookmarks } from "@/components/bookmarks/Bookmarks";
+import { Header } from "@/components/Header";
 
 export const Route = createFileRoute("/")({ component: Home });
 

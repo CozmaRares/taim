@@ -1,13 +1,13 @@
-import { computeAgeIndicatorColor } from "@web/lib/computeAgeIndicatorColor";
+import { computeAgeIndicatorColor } from "@/lib/computeAgeIndicatorColor";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { FormModal, type FormModalConfig } from "@web/components/FormModal";
+import { FormModal, type FormModalConfig } from "@/components/FormModal";
 import type { Bookmark } from "@taim/server/rpc";
 import {
     trackBookmarkClick,
     updateBookmark,
     deleteBookmark,
-} from "@web/api/bookmarks";
+} from "@/api/bookmarks";
 
 export function BookmarkItem({
     bookmark,

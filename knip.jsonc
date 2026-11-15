@@ -1,17 +1,33 @@
 {
     "$schema": "https://unpkg.com/knip@6/schema.json",
     "workspaces": {
-        ".": {},
+        ".": {
+            // Loaded through bunfig.toml rather than a package script.
+            "entry": ["scripts/test/run-workspaces.ts"],
+        },
         "packages/server": {
+            // The public package exports point at generated files.
+            "entry": ["src/index.ts", "src/rpc.ts"],
             "ignoreDependencies": [
                 // Invoked directly by path in the typecheck script.
                 "@typescript/native",
             ],
         },
         "packages/test": {
+            "entry": [
+                // Spawned by Playwright's webServer command.
+                "platform-support/docker-server.ts",
+                // Selected through a project-specific testMatch expression.
+                "setup/*.setup.ts",
+                // Public adapters for the test framework.
+                "serenity/*.ts",
+            ],
             "ignoreDependencies": [
                 // Invoked directly by path in the typecheck script.
                 "@typescript/native",
+                // Loaded dynamically through Serenity's crew configuration.
+                "@serenity-js/console-reporter",
+                "@serenity-js/html-reporter",
             ],
         },
         "packages/web": {

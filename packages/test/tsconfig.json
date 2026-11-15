@@ -10,9 +10,7 @@
         "skipLibCheck": true,
         "types": ["node"],
         "paths": {
-            "@web/*": ["../web/src/*"],
-            "@server/*": ["../server/src/*"],
-            "@test/*": ["./*"]
+            "@/*": ["./*"]
         }
     },
     "include": [

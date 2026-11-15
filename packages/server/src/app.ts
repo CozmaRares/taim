@@ -1,10 +1,10 @@
 import { Hono } from "hono";
-import { createLogger } from "@server/lib/logger";
+import { createLogger } from "@/lib/logger";
 import {
     openDatabaseConnection,
     requestLogger,
     requireAuth,
-} from "@server/middleware";
+} from "@/middleware";
 import { apiRouter } from "./routers";
 
 const app = new Hono();

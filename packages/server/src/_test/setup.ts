@@ -13,15 +13,15 @@ const mocks = vi.hoisted(() => {
 });
 export const databaseMocks = mocks;
 
-vi.mock("@server/env", () => ({ env: { DB_FILE_NAME: ":memory:" } }));
-vi.mock("@server/lib/logger", () => {
+vi.mock("@/env", () => ({ env: { DB_FILE_NAME: ":memory:" } }));
+vi.mock("@/lib/logger", () => {
     const loggerFns = {
         error: vi.fn(),
         info: vi.fn(),
         fatal: vi.fn(),
         warn: vi.fn(),
         debug: vi.fn(),
-    } satisfies ReturnType<typeof import("@server/lib/logger").createLogger>;
+    } satisfies ReturnType<typeof import("@/lib/logger").createLogger>;
 
     return { createLogger: () => loggerFns };
 });

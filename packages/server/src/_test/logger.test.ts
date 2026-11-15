@@ -1,9 +1,7 @@
 import { expect, it, vi } from "vitest";
 
 const { createLogger } =
-    await vi.importActual<typeof import("@server/lib/logger")>(
-        "@server/lib/logger",
-    );
+    await vi.importActual<typeof import("@/lib/logger")>("@/lib/logger");
 
 it("writes messages and errors through the real logger", () => {
     const stdout = vi.spyOn(console, "log").mockImplementation(() => {});

@@ -4,7 +4,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { env } from "@test/env";
+import { env } from "@/env";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const dataDirectory = await mkdtemp(join(tmpdir(), "taim-test-"));

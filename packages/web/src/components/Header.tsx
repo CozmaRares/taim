@@ -1,6 +1,6 @@
 import { Show, UserButton } from "@clerk/react";
 import { Link } from "@tanstack/react-router";
-import { testId } from "@web/testIds";
+import { testId } from "@/testIds";
 
 export function Header() {
     return (

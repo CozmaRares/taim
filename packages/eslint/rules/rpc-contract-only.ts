@@ -13,11 +13,16 @@ const rpcContractOnly: TSESLint.RuleModule<"restricted", []> = {
         schema: [],
         messages: {
             restricted:
-                "Import server types only through @taim/server/rpc using import type.",
+                "Import server API only through @taim/server/rpc; createRpcClient is the only runtime export allowed.",
         },
     },
     create(context) {
-        function check(node: TSESTree.Node, source: unknown, typeOnly = false) {
+        function check(
+            node: TSESTree.Node,
+            source: unknown,
+            typeOnly = false,
+            clientFactory = false,
+        ) {
             if (typeof source !== "string") {
                 return;
             }
@@ -32,7 +37,10 @@ const rpcContractOnly: TSESLint.RuleModule<"restricted", []> = {
                 ((source.startsWith(".") || path.isAbsolute(source)) &&
                     (resolved === path.resolve(serverDirectory) ||
                         resolved.startsWith(serverDirectory)));
-            if (isServer && !(source === "@taim/server/rpc" && typeOnly)) {
+            if (
+                isServer &&
+                !(source === "@taim/server/rpc" && (typeOnly || clientFactory))
+            ) {
                 context.report({ node, messageId: "restricted" });
             }
         }
@@ -48,6 +56,14 @@ const rpcContractOnly: TSESLint.RuleModule<"restricted", []> = {
                                     s.type === "ImportSpecifier" &&
                                     s.importKind === "type",
                             )),
+                    node.specifiers.length > 0 &&
+                        node.specifiers.every(
+                            s =>
+                                s.type === "ImportSpecifier" &&
+                                (s.importKind === "type" ||
+                                    (s.imported.type === "Identifier" &&
+                                        s.imported.name === "createRpcClient")),
+                        ),
                 );
             },
             ExportNamedDeclaration(node) {

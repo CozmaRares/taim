@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 
-export type ModalField<Name extends string = string> = {
+type ModalField<Name extends string = string> = {
     name: Name;
     label: string;
     type:

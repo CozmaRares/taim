@@ -1,5 +1,5 @@
 import { fromThrowable } from "neverthrow";
-import { env } from "@server/env";
+import { env } from "@/env";
 import chalk from "chalk";
 import { LogLevel, LOG_LEVELS } from "./logger.levels";
 

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { getBookmarks } from "@web/api/bookmarks";
+import { getBookmarks } from "@/api/bookmarks";
 import { BookmarkItem } from "./BookmarkItem";
 
 export function Bookmarks() {

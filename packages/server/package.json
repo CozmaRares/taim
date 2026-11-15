@@ -4,16 +4,20 @@
     "type": "module",
     "exports": {
         "./rpc": {
-            "types": "./src/routers/index.ts"
+            "types": "./dist/rpc/rpc.d.ts",
+            "import": "./dist/rpc/rpc.js"
         },
         "./schema": {
-            "types": "./src/db/schema.ts"
+            "types": "./dist/rpc/db/schema.d.ts"
         }
     },
     "scripts": {
         "--development--": "",
-        "dev": "FORCE_COLOR=1 bun --watch src/index.ts",
+        "app:dev": "FORCE_COLOR=1 bun --watch src/index.ts",
+        "rpc:dev": "bun node_modules/@typescript/native/bin/tsc -p tsconfig.rpc.json --watch --preserveWatchOutput",
+        "dev": "bun run --parallel app:dev rpc:dev",
         "build": "bun build src/index.ts --target bun --outdir ../../dist/server",
+        "rpc:build": "bun node_modules/@typescript/native/bin/tsc -p tsconfig.rpc.json",
         "start": "NODE_ENV=production bun ../../dist/server/index.js",
         "--checks--": "",
         "lint": "eslint .",

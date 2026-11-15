@@ -25,7 +25,7 @@ CMD ["bun", "run", "db:migrate"]
 FROM dependencies AS builder
 
 COPY packages/server/src ./packages/server/src
-COPY packages/server/tsconfig.json ./packages/server/
+COPY packages/server/tsconfig.json packages/server/tsconfig.rpc.json ./packages/server/
 COPY packages/web/src ./packages/web/src
 COPY packages/web/index.html packages/web/tsconfig.json packages/web/vite.config.ts ./packages/web/
 

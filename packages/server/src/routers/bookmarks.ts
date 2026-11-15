@@ -1,14 +1,14 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 import { z } from "zod";
-import { env } from "@server/env";
+import { env } from "@/env";
 import {
     deleteBookmark,
     getBookmarks,
     clickBookmark,
     saveBookmark,
     updateBookmark,
-} from "@server/db/dal";
+} from "@/db/dal";
 
 const urlSchema = z
     .string()

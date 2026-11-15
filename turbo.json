@@ -31,20 +31,21 @@
             "outputLogs": "new-only"
         },
         "@taim/server#build": {
-            "dependsOn": ["^build", "^transit"],
+            "dependsOn": ["^build", "^transit", "@taim/server#rpc:build"],
             "inputs": ["$TURBO_DEFAULT$", ".env*"],
             "outputs": ["$TURBO_ROOT$/dist/server/**"],
             "outputLogs": "new-only"
         },
         "@taim/web#build": {
-            "dependsOn": ["^build", "^transit"],
+            "dependsOn": ["^build", "^transit", "@taim/server#rpc:build"],
             "inputs": ["$TURBO_DEFAULT$", ".env*"],
             "outputs": ["$TURBO_ROOT$/dist/public/**"],
             "outputLogs": "new-only"
         },
         "dev": {
             "cache": false,
-            "persistent": true
+            "persistent": true,
+            "dependsOn": ["@taim/server#rpc:build"]
         },
         "start": {
             "cache": false,
@@ -59,12 +60,12 @@
             "cache": false
         },
         "typecheck": {
-            "dependsOn": ["^transit"],
+            "dependsOn": ["^transit", "@taim/server#rpc:build"],
             "outputs": [],
             "outputLogs": "new-only"
         },
         "@taim/test#typecheck": {
-            "dependsOn": ["^transit"],
+            "dependsOn": ["^transit", "@taim/server#rpc:build"],
             "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/web/src/**"],
             "outputs": [],
             "outputLogs": "new-only"
@@ -94,8 +95,20 @@
                 "$TURBO_ROOT$/packages/web/public/**",
                 "$TURBO_ROOT$/packages/web/index.html",
                 "$TURBO_ROOT$/packages/web/tsconfig.json",
-                "$TURBO_ROOT$/packages/web/vite.config.ts"
+                "$TURBO_ROOT$/packages/web/vite.config.ts",
+                "$TURBO_ROOT$/packages/server/tsconfig.rpc.json"
             ]
+        },
+        "@taim/server#rpc:build": {
+            "dependsOn": ["^transit"],
+            "inputs": [
+                "src/**",
+                "tsconfig.json",
+                "tsconfig.rpc.json",
+                "package.json"
+            ],
+            "outputs": ["dist/rpc/**"],
+            "outputLogs": "new-only"
         }
     }
 }

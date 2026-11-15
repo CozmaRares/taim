@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { serveStatic } from "@hono/bun";
-import app from "@server/app";
-import { env } from "@server/env";
+import app from "@/app";
+import { env } from "@/env";
 
 if (env.NODE_ENV === "production") {
     const root = resolve(import.meta.dir, "../public");

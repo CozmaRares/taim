@@ -1,11 +1,11 @@
 import { clerkMiddleware, getAuth } from "@clerk/hono";
 import { fromAsyncThrowable } from "neverthrow";
-import { env } from "@server/env";
+import { env } from "@/env";
 import { createMiddleware } from "hono/factory";
 import chalk from "chalk";
 import type { MiddlewareHandler } from "hono";
-import { withDatabaseConnection } from "@server/db/connection";
-import { createLogger } from "@server/lib/logger";
+import { withDatabaseConnection } from "@/db/connection";
+import { createLogger } from "@/lib/logger";
 
 const logger = createLogger("server");
 
