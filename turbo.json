@@ -13,8 +13,7 @@
         "SKIP_ENV_VALIDATION",
         "LOG_LEVEL",
         "DB_FILE_NAME",
-        "PORT",
-        "KEEP_TEST_IDS"
+        "PORT"
     ],
     "globalPassThroughEnv": [
         "DOCKER_*",

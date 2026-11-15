@@ -6,12 +6,13 @@ import {
 } from "@test/serenity/playwright-test";
 import { GetRequest, LastResponse, Send } from "@test/serenity/rest";
 import { By, PageElement, isVisible } from "@test/serenity/web";
+import homeTestIds from "@web/testIds/home.json" with { type: "json" };
 
 describe("Compiled application", () => {
     it("renders the signed-in Clerk user", ({ actor }) =>
         actor.attemptsTo(
             Ensure.that(
-                PageElement.located(By.testId("user-menu")),
+                PageElement.located(By.testId(homeTestIds.userMenu)),
                 isVisible(),
             ),
         ));

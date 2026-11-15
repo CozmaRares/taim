@@ -1,16 +1,10 @@
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig } from "vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 
-export default defineConfig(({ mode }) => ({
-    define: {
-        "import.meta.env.KEEP_TEST_IDS":
-            JSON.stringify(
-                loadEnv(mode, process.cwd(), "KEEP_TEST_IDS").KEEP_TEST_IDS,
-            ) ?? "undefined",
-    },
+export default defineConfig({
     plugins: [tanstackRouter({ target: "react" }), react(), tailwindcss()],
     resolve: {
         alias: {
@@ -28,4 +22,4 @@ export default defineConfig(({ mode }) => ({
         strictPort: true,
         proxy: { "/api": "http://localhost:3000" },
     },
-}));
+});

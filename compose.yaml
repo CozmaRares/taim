@@ -21,7 +21,7 @@ services:
             context: .
             args:
                 VITE_CLERK_PUBLISHABLE_KEY: ${CLERK_PUBLISHABLE_KEY:?CLERK_PUBLISHABLE_KEY is required}
-                KEEP_TEST_IDS: ${KEEP_TEST_IDS:-false}
+                VITE_KEEP_TEST_IDS: ${VITE_KEEP_TEST_IDS:-false}
         env_file:
             - .env
         environment:

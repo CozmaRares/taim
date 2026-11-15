@@ -30,7 +30,7 @@ COPY packages/web/src ./packages/web/src
 COPY packages/web/index.html packages/web/tsconfig.json packages/web/vite.config.ts ./packages/web/
 
 ARG VITE_CLERK_PUBLISHABLE_KEY
-ARG KEEP_TEST_IDS=false
+ARG VITE_KEEP_TEST_IDS=false
 ENV NODE_ENV=production
 RUN bun run build
 
