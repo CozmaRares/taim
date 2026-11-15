@@ -1,21 +1,21 @@
 import { createRootRoute, Link, Outlet } from "@tanstack/react-router";
-import testIds from "@web/testIds";
+import { testId } from "@web/testIds";
 
 export const Route = createRootRoute({
     component: Outlet,
     notFoundComponent: () => (
         <main
-            data-test-id={testIds.notFound.page}
+            data-test-id={testId("notFound.page")}
             className="mx-auto my-[20vh] max-w-180 p-8"
         >
             <h1
-                data-test-id={testIds.notFound.title}
+                data-test-id={testId("notFound.title")}
                 className="mb-4 text-3xl font-bold"
             >
                 Page not found
             </h1>
             <Link
-                data-test-id={testIds.notFound.returnHomeLink}
+                data-test-id={testId("notFound.returnHomeLink")}
                 to="/"
                 className="text-primary-300"
             >
