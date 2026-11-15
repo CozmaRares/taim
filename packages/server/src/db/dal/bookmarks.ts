@@ -20,10 +20,7 @@ export function saveBookmark(url: string) {
     );
 }
 
-export function updateBookmark(
-    id: number,
-    changes: { url?: string; title?: string | null },
-) {
+export function updateBookmark(id: number, changes: { title?: string | null }) {
     return dbQuery("update bookmark", db =>
         db.update(bookmarks).set(changes).where(eq(bookmarks.id, id)).run(),
     );

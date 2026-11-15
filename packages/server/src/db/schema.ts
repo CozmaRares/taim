@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { sql, type InferSelectModel } from "drizzle-orm";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 const helpers = {
@@ -17,4 +17,4 @@ export const bookmarks = sqliteTable("bookmarks", {
     createdAt: helpers.timestamp(),
 });
 
-export {};
+export type Bookmark = InferSelectModel<typeof bookmarks>;

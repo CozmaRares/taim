@@ -2,7 +2,6 @@
     "page": "home-page",
     "title": "app-title",
     "authActions": "auth-actions",
-    "signInButton": "sign-in-button",
-    "signUpButton": "sign-up-button",
+    "loginButton": "login-in-button",
     "userMenu": "user-menu"
 }

@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 import { z } from "zod";
+import { env } from "@server/env";
 import {
     deleteBookmark,
     getBookmarks,
@@ -41,10 +42,46 @@ export const bookmarksRouter = new Hono()
     .get(
         "/save/:url",
         zValidator("param", z.object({ url: urlSchema })),
+        zValidator("query", z.object({ return: z.string().optional() })),
         async c => {
             const { url } = c.req.valid("param");
             const result = await saveBookmark(url);
-            return c.json(result.isOk(), result.isOk() ? 200 : 500);
+            if (result.isErr()) {
+                return c.json(false, 500);
+            }
+
+            c.header("Cache-Control", "no-store");
+
+            if (c.req.valid("query").return !== undefined) {
+                return c.redirect(url, 303);
+            }
+
+            if (env.NODE_ENV === "development") {
+                const frontend = new URL("/", c.req.url);
+                const host = c.req
+                    .header("X-Forwarded-Host")
+                    ?.split(",")[0]
+                    ?.trim();
+                const protocol = c.req
+                    .header("X-Forwarded-Proto")
+                    ?.split(",")[0]
+                    ?.trim();
+
+                if (host) {
+                    const forwarded = `${protocol}://${host}/`;
+                    if (URL.canParse(forwarded)) {
+                        const origin = new URL(forwarded);
+                        if (
+                            origin.hostname === frontend.hostname &&
+                            origin.host === host
+                        ) {
+                            return c.redirect(origin.origin + "/", 303);
+                        }
+                    }
+                }
+            }
+
+            return c.redirect("/", 303);
         },
     )
     .post("/click/:id", zValidator("param", idSchema), async c => {
@@ -58,14 +95,9 @@ export const bookmarksRouter = new Hono()
             "json",
             z
                 .object({
-                    url: urlSchema.optional(),
-                    title: titleSchema.nullable().optional(),
+                    title: titleSchema.nullable(),
                 })
-                .strict()
-                .refine(
-                    value =>
-                        value.url !== undefined || value.title !== undefined,
-                ),
+                .strict(),
         ),
         async c => {
             const result = await updateBookmark(
