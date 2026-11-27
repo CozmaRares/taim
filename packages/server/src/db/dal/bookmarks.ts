@@ -22,7 +22,12 @@ export function saveBookmark(url: string) {
 
 export function updateBookmark(id: number, changes: { title?: string | null }) {
     return dbQuery("update bookmark", db =>
-        db.update(bookmarks).set(changes).where(eq(bookmarks.id, id)).run(),
+        db
+            .update(bookmarks)
+            .set(changes)
+            .where(eq(bookmarks.id, id))
+            .returning({ id: bookmarks.id })
+            .get(),
     );
 }
 

@@ -4,6 +4,7 @@
     "type": "module",
     "scripts": {
         "--checks--": "",
+        "fixtures:check": "bun fixtures/database.ts",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
         "typecheck": "bun node_modules/@typescript/native/bin/tsc --noEmit",
@@ -25,6 +26,7 @@
         "@serenity-js/web": "3.49.0",
         "@t3-oss/env-core": "0.13.11",
         "@taim/eslint": "workspace:*",
+        "@taim/server": "workspace:*",
         "@types/node": "26.6.4",
         "@typescript/native": "npm:typescript@7.0.2",
         "eslint": "10.8.1",

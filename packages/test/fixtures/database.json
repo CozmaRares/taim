@@ -1,0 +1,25 @@
+{
+    "bookmarks": [
+        {
+            "id": 100,
+            "url": "https://example.com/read",
+            "title": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "lastClickedAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+            "id": 101,
+            "url": "https://example.com/docs?topic=bookmarks#overview",
+            "title": "Bookmark documentation",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "lastClickedAt": "2026-01-02T12:00:00.000Z"
+        },
+        {
+            "id": 102,
+            "url": "http://example.com/articles/latest",
+            "title": "Latest article",
+            "createdAt": "2026-01-03T00:00:00.000Z",
+            "lastClickedAt": "2026-01-04T12:00:00.000Z"
+        }
+    ]
+}

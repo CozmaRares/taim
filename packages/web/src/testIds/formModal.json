@@ -1,0 +1,7 @@
+{
+    "dialog": "form-modal",
+    "form": "form-modal-form",
+    "actionButton": "form-modal-action",
+    "cancelButton": "form-modal-cancel",
+    "error": "form-modal-error"
+}

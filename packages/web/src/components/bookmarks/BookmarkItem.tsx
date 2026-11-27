@@ -1,3 +1,4 @@
+import { testId } from "@/testIds";
 import { computeAgeIndicatorColor } from "@/lib/computeAgeIndicatorColor";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -36,6 +37,7 @@ export function BookmarkItem({
         fields: [
             {
                 name: "title",
+                testId: "home.bookmarks.titleInput",
                 label: "Title",
                 type: "text",
                 initialValue: bookmark.title ?? "",
@@ -79,6 +81,7 @@ export function BookmarkItem({
                     }}
                 />
                 <a
+                    data-test-id={testId("home.bookmarks.link")}
                     href={bookmark.url}
                     className="min-w-0 truncate [@media(max-width:640px)]:mr-auto"
                     onPointerUp={() => {
@@ -95,6 +98,7 @@ export function BookmarkItem({
                         type="button"
                         disabled={busy}
                         className="cursor-pointer rounded-sm bg-primary-300 px-2 py-1 text-base leading-[1em] text-background-950 disabled:opacity-50"
+                        data-test-id={testId("home.bookmarks.editButton")}
                         onClick={() => {
                             update.reset();
                             setEditing(true);
@@ -106,6 +110,7 @@ export function BookmarkItem({
                         type="button"
                         disabled={busy}
                         className="cursor-pointer rounded-sm bg-accent-800 px-2 py-1 text-base leading-[1em] text-text-100 disabled:opacity-50"
+                        data-test-id={testId("home.bookmarks.deleteButton")}
                         onClick={() => {
                             remove.reset();
                             setDeleting(true);

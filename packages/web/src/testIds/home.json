@@ -3,5 +3,16 @@
     "title": "app-title",
     "authActions": "auth-actions",
     "loginButton": "login-in-button",
-    "userMenu": "user-menu"
+    "userMenu": "user-menu",
+    "bookmarks": {
+        "section": "bookmarks",
+        "loading": "bookmarks-loading",
+        "error": "bookmarks-error",
+        "empty": "bookmarks-empty",
+        "item": "bookmark-item",
+        "link": "bookmark-link",
+        "editButton": "bookmark-edit",
+        "deleteButton": "bookmark-delete",
+        "titleInput": "bookmark-title-input"
+    }
 }

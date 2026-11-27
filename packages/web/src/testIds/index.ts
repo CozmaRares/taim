@@ -1,11 +1,18 @@
 import { env } from "@/env";
 
-type TestIds = {
-    home: typeof import("./home.json");
-    notFound: typeof import("./notFound.json");
+const loaders = {
+    formModal: () => import("./formModal.json"),
+    home: () => import("./home.json"),
+    notFound: () => import("./notFound.json"),
 };
 
-type TestIDKey = StringPaths<TestIds>;
+type TestIds = {
+    [Namespace in keyof typeof loaders]: Awaited<
+        ReturnType<(typeof loaders)[Namespace]>
+    >["default"];
+};
+
+export type TestIDKey = StringPaths<TestIds>;
 type TestIDTree = { [key: string]: string | TestIDTree };
 
 const testIds: Partial<Record<TestIDKey, string>> = {};
@@ -19,25 +26,26 @@ export function loadTestIds(): Promise<void> {
     if (!env.VITE_KEEP_TEST_IDS) {
         return Promise.resolve();
     }
-    return (loading ??= Promise.all([
-        import("./home.json"),
-        import("./notFound.json"),
-    ]).then(([home, notFound]) => {
-        function flatten(tree: TestIDTree, prefix = "") {
-            for (const [key, value] of Object.entries(tree)) {
-                const path = prefix ? `${prefix}.${key}` : key;
-                if (typeof value === "string") {
-                    testIds[path as TestIDKey] = value;
-                } else {
-                    flatten(value, path);
-                }
-            }
-        }
-        flatten({ home: home.default, notFound: notFound.default });
-    }));
+    return (loading ??= Promise.all(
+        Object.entries(loaders).map(async ([namespace, load]) => {
+            const { default: tree } = await load();
+            flatten(tree, namespace);
+        }),
+    ).then(() => {}));
 }
 
-// keep last cause syntax highlighting is broken
+function flatten(tree: TestIDTree, prefix: string) {
+    for (const [key, value] of Object.entries(tree)) {
+        const path = `${prefix}.${key}`;
+        if (typeof value === "string") {
+            testIds[path as TestIDKey] = value;
+        } else {
+            flatten(value, path);
+        }
+    }
+}
+
+// keep last, syntax highlighting is broken
 type StringPaths<T> = {
     [Key in keyof T & string]: T[Key] extends string
         ? Key

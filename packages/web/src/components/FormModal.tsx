@@ -1,7 +1,9 @@
+import { testId, type TestIDKey } from "@/testIds";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 
 type ModalField<Name extends string = string> = {
     name: Name;
+    testId: TestIDKey;
     label: string;
     type:
         | "text"
@@ -38,6 +40,7 @@ export function FormModal<Name extends string>({
     config: FormModalConfig<Name>;
 }) {
     const dialog = useRef<HTMLDialogElement>(null);
+    const autofocus = useRef<any | null>(null);
     const submitting = useRef(false);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -45,6 +48,7 @@ export function FormModal<Name extends string>({
     useEffect(() => {
         const element = dialog.current;
         element?.showModal();
+        autofocus.current?.focus();
         return () => element?.close();
     }, []);
 
@@ -79,6 +83,7 @@ export function FormModal<Name extends string>({
 
     return (
         <dialog
+            data-test-id={testId("formModal.dialog")}
             ref={dialog}
             className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,100vw-2rem)] overflow-y-auto rounded-lg border border-background-700 bg-background-900 p-4 text-text-100 backdrop:bg-background-950/75 backdrop:backdrop-blur-[14px] [&>*+*]:mt-4"
             onCancel={event => {
@@ -92,7 +97,10 @@ export function FormModal<Name extends string>({
             {config.description && (
                 <p className="break-all">{config.description}</p>
             )}
-            <form onSubmit={handleSubmit}>
+            <form
+                data-test-id={testId("formModal.form")}
+                onSubmit={handleSubmit}
+            >
                 <fieldset
                     disabled={saving}
                     className="flex min-w-0 flex-col gap-4"
@@ -102,8 +110,14 @@ export function FormModal<Name extends string>({
                             <label className="flex flex-col gap-1">
                                 {field.label}
                                 <input
+                                    data-test-id={testId(field.testId)}
                                     className="w-full rounded-sm border border-background-950 bg-background-950 p-2 text-text-100 focus:border-text-50 focus:outline-none"
                                     name={field.name}
+                                    ref={
+                                        config.autofocus === field.name
+                                            ? autofocus
+                                            : undefined
+                                    }
                                     autoFocus={config.autofocus === field.name}
                                     type={field.type}
                                     defaultValue={field.initialValue ?? ""}
@@ -118,7 +132,13 @@ export function FormModal<Name extends string>({
                     ))}
                     <div className="grid grid-cols-2 gap-4">
                         <button
+                            data-test-id={testId("formModal.cancelButton")}
                             type="button"
+                            ref={
+                                config.autofocus === "cancel"
+                                    ? autofocus
+                                    : undefined
+                            }
                             className="cursor-pointer rounded-sm bg-text-50 px-4 py-2 text-background-950 disabled:opacity-50"
                             onClick={config.onCancel}
                             autoFocus={config.autofocus === "cancel"}
@@ -126,7 +146,13 @@ export function FormModal<Name extends string>({
                             Cancel
                         </button>
                         <button
+                            data-test-id={testId("formModal.actionButton")}
                             type="submit"
+                            ref={
+                                config.autofocus === "action"
+                                    ? autofocus
+                                    : undefined
+                            }
                             autoFocus={config.autofocus === "action"}
                             className="cursor-pointer rounded-sm bg-primary-300 px-4 py-2 text-background-950 disabled:opacity-50"
                         >
@@ -134,7 +160,14 @@ export function FormModal<Name extends string>({
                         </button>
                     </div>
                 </fieldset>
-                {error && <p className="mt-4">{error}</p>}
+                {error && (
+                    <p
+                        data-test-id={testId("formModal.error")}
+                        className="mt-4"
+                    >
+                        {error}
+                    </p>
+                )}
             </form>
         </dialog>
     );

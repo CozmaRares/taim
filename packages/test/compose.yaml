@@ -3,7 +3,27 @@ services:
     migrate:
         environment:
             DB_FILE_NAME: /app/data/integration.db
+    seed:
+        build:
+            context: .
+            target: migrate
+        command:
+            - bun
+            - /app/packages/test/platform-support/seed-db.ts
+            - /app/data/integration.db
+            - /app/packages/test/fixtures/database.json
+        volumes:
+            - ${TAIM_DATA_DIR:?TAIM_DATA_DIR is required}:/app/data
+            - ./packages/test/platform-support/seed-db.ts:/app/packages/test/platform-support/seed-db.ts:ro
+            - ./packages/test/fixtures:/app/packages/test/fixtures:ro
+            - ./packages/test/tsconfig.json:/app/packages/test/tsconfig.json:ro
+        depends_on:
+            migrate:
+                condition: service_completed_successfully
     server:
+        depends_on:
+            seed:
+                condition: service_completed_successfully
         build:
             args:
                 VITE_KEEP_TEST_IDS: "true"

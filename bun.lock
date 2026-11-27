@@ -66,6 +66,7 @@
         "@serenity-js/web": "3.49.0",
         "@t3-oss/env-core": "0.13.11",
         "@taim/eslint": "workspace:*",
+        "@taim/server": "workspace:*",
         "@taim/web": "workspace:*",
         "@types/node": "26.6.4",
         "@typescript/native": "npm:typescript@7.0.2",

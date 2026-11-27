@@ -17,6 +17,8 @@
             "entry": [
                 // Spawned by Playwright's webServer command.
                 "platform-support/docker-server.ts",
+                // Run by the test-only Docker Compose seed service.
+                "platform-support/seed-db.ts",
                 // Selected through a project-specific testMatch expression.
                 "setup/*.setup.ts",
                 // Public adapters for the test framework.

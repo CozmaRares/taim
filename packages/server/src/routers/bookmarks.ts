@@ -104,7 +104,13 @@ export const bookmarksRouter = new Hono()
                 c.req.valid("param").id,
                 c.req.valid("json"),
             );
-            return c.json(result.isOk(), result.isOk() ? 200 : 500);
+            if (result.isErr()) {
+                return c.json(false, 500);
+            }
+            if (!result.value) {
+                return c.json({ error: "Bookmark not found" }, 404);
+            }
+            return c.json(true, 200);
         },
     )
     .delete("/:id", zValidator("param", idSchema), async c => {
